@@ -14,7 +14,7 @@
 
 ## Business question
 
-> *"How has Germany's electricity market reshaped between 2024 and 2025, and what does it mean for an industrial electricity buyer planning a 5-year procurement strategy?"*
+> _"How has Germany's electricity market reshaped between 2024 and 2025, and what does it mean for an industrial electricity buyer planning a 5-year procurement strategy?"_
 
 ## Key findings
 
@@ -27,27 +27,24 @@ These translate directly into procurement implications: shift flexible load to w
 
 ## Dashboard preview
 
-<!-- TODO: replace placeholder with actual screenshot file -->
-![Dashboard preview](./dashboard/screenshots/dashboard_overview.png)
-
 The dashboard combines four analytical views:
 
-| View | Story |
-|---|---|
-| **Monthly trend (dual-axis)** | Winter-2025 price spike + spring-2025 negative-hour explosion in one chart |
-| **Intraday curve (2024 vs 2025)** | The "duck curve" deepening — midday cheap, evening expensive |
-| **Day-of-week pattern** | Sunday is 38% cheaper than Wednesday; weekends absorb negative prices |
-| **Volatility evolution** | Both intraday range and within-month stddev trending up |
+| View                              | Story                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------- |
+| **Monthly trend (dual-axis)**     | Winter-2025 price spike + spring-2025 negative-hour explosion in one chart |
+| **Intraday curve (2024 vs 2025)** | The "duck curve" deepening — midday cheap, evening expensive               |
+| **Day-of-week pattern**           | Sunday is 38% cheaper than Wednesday; weekends absorb negative prices      |
+| **Volatility evolution**          | Both intraday range and within-month stddev trending up                    |
 
 ## Stack
 
-| Layer | Tool | Why |
-|---|---|---|
-| **Ingestion** | Python · pandas | Standard for messy CSVs (semicolon delimiter, European number formats) |
-| **Storage** | Apache Parquet | 5–10× smaller than CSV, preserves types, industry-standard |
-| **Analytical warehouse** | DuckDB | Embedded analytical engine, SQL over Parquet, no infrastructure |
-| **Visualisation** | Plotly (notebooks) · Tableau Public (dashboard) | Interactive HTML for exploration, hosted dashboard for delivery |
-| **Notebooks** | Jupyter | Narrated, recruiter-readable analysis |
+| Layer                    | Tool                                            | Why                                                                    |
+| ------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------- |
+| **Ingestion**            | Python · pandas                                 | Standard for messy CSVs (semicolon delimiter, European number formats) |
+| **Storage**              | Apache Parquet                                  | 5–10× smaller than CSV, preserves types, industry-standard             |
+| **Analytical warehouse** | DuckDB                                          | Embedded analytical engine, SQL over Parquet, no infrastructure        |
+| **Visualisation**        | Plotly (notebooks) · Tableau Public (dashboard) | Interactive HTML for exploration, hosted dashboard for delivery        |
+| **Notebooks**            | Jupyter                                         | Narrated, recruiter-readable analysis                                  |
 
 ## Data source
 
