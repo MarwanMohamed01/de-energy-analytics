@@ -1,0 +1,28 @@
+# Raw CSVs — too large for git, document source URLs in data/README.md instead
+data/raw/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Tableau temp
+*.twbr
+.tableau-temp/
+
+# Secrets
+.env
+.env.local

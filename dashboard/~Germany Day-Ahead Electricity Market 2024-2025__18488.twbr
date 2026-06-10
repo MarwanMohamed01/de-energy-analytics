@@ -1,0 +1,1340 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20262.26.0603.1643                               -->
+<workbook original-version='18.1' source-build='2026.2.0 (20262.26.0603.1643)' source-platform='win' version='18.1' xml:base='https://public.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location id='GermanyDay-AheadElectricityMarket2024-2025' path='/workbooks' revision='1.1' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='monthly_trend' inline='true' name='federated.0m05clz0rewk8b16tjbj41ln5dyy' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='monthly_trend' name='textscan.0xd5hh91t7wnl51chwdv20m69d4h'>
+            <connection class='textscan' directory='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/data' filename='monthly_trend.csv' password='' server='' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0xd5hh91t7wnl51chwdv20m69d4h' name='monthly_trend.csv' table='[monthly_trend#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name='month' ordinal='0' />
+            <column datatype='real' name='avg_price' ordinal='1' />
+            <column datatype='integer' name='neg_hours_in_month' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[monthly_trend.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>month</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[month]</local-name>
+            <parent-name>[monthly_trend.csv]</parent-name>
+            <remote-alias>month</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[monthly_trend.csv_551B1FD9D96B4F929D71435332E7348C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_price</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_price]</local-name>
+            <parent-name>[monthly_trend.csv]</parent-name>
+            <remote-alias>avg_price</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[monthly_trend.csv_551B1FD9D96B4F929D71435332E7348C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>neg_hours_in_month</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[neg_hours_in_month]</local-name>
+            <parent-name>[monthly_trend.csv]</parent-name>
+            <remote-alias>neg_hours_in_month</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[monthly_trend.csv_551B1FD9D96B4F929D71435332E7348C]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='monthly_trend.csv' datatype='table' name='[__tableau_internal_object_id__].[monthly_trend.csv_551B1FD9D96B4F929D71435332E7348C]' role='measure' type='quantitative' />
+      <column caption='Avg Price' datatype='real' name='[avg_price]' role='measure' type='quantitative' />
+      <column caption='Month' datatype='date' name='[month]' role='dimension' type='ordinal' />
+      <column caption='Neg Hours In Month' datatype='integer' name='[neg_hours_in_month]' role='measure' type='quantitative' />
+      <column-instance column='[avg_price]' derivation='Avg' name='[avg:avg_price:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[neg_hours_in_month]' derivation='Sum' name='[sum:neg_hours_in_month:qk]' pivot='key' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/monthly_trend.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>month</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[month]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>month</remote-alias>
+              <ordinal>0</ordinal>
+              <family>monthly_trend.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_price</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_price]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>avg_price</remote-alias>
+              <ordinal>1</ordinal>
+              <family>monthly_trend.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>neg_hours_in_month</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[neg_hours_in_month]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>neg_hours_in_month</remote-alias>
+              <ordinal>2</ordinal>
+              <family>monthly_trend.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>20</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0m05clz0rewk8b16tjbj41ln5dyy].[avg:avg_price:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.0m05clz0rewk8b16tjbj41ln5dyy]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.0m05clz0rewk8b16tjbj41ln5dyy].[sum:neg_hours_in_month:qk]&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='monthly_trend.csv' id='monthly_trend.csv_551B1FD9D96B4F929D71435332E7348C'>
+            <properties context=''>
+              <relation connection='textscan.0xd5hh91t7wnl51chwdv20m69d4h' name='monthly_trend.csv' table='[monthly_trend#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='date' name='month' ordinal='0' />
+                  <column datatype='real' name='avg_price' ordinal='1' />
+                  <column datatype='integer' name='neg_hours_in_month' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='monthly_volatility' inline='true' name='federated.18q2g7a1bebrew1db5nt11b4pqk1' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='monthly_volatility' name='textscan.0hnce550s01wlr1ea4emx0q0wxr4'>
+            <connection class='textscan' directory='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/data' filename='monthly_volatility.csv' password='' server='' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0hnce550s01wlr1ea4emx0q0wxr4' name='monthly_volatility.csv' table='[monthly_volatility#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name='month' ordinal='0' />
+            <column datatype='real' name='avg_intraday_range' ordinal='1' />
+            <column datatype='real' name='price_stddev' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[monthly_volatility.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>month</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[month]</local-name>
+            <parent-name>[monthly_volatility.csv]</parent-name>
+            <remote-alias>month</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[monthly_volatility.csv_FC1575DC8F584EF4A8594D7BCF8CEA2D]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_intraday_range</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_intraday_range]</local-name>
+            <parent-name>[monthly_volatility.csv]</parent-name>
+            <remote-alias>avg_intraday_range</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[monthly_volatility.csv_FC1575DC8F584EF4A8594D7BCF8CEA2D]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price_stddev</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[price_stddev]</local-name>
+            <parent-name>[monthly_volatility.csv]</parent-name>
+            <remote-alias>price_stddev</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[monthly_volatility.csv_FC1575DC8F584EF4A8594D7BCF8CEA2D]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='monthly_volatility.csv' datatype='table' name='[__tableau_internal_object_id__].[monthly_volatility.csv_FC1575DC8F584EF4A8594D7BCF8CEA2D]' role='measure' type='quantitative' />
+      <column caption='Avg Intraday Range' datatype='real' name='[avg_intraday_range]' role='measure' type='quantitative' />
+      <column caption='Month' datatype='date' name='[month]' role='dimension' type='ordinal' />
+      <column caption='Price Stddev' datatype='real' name='[price_stddev]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/monthly_volatility.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>month</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[month]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>month</remote-alias>
+              <ordinal>0</ordinal>
+              <family>monthly_volatility.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_intraday_range</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_intraday_range]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>avg_intraday_range</remote-alias>
+              <ordinal>1</ordinal>
+              <family>monthly_volatility.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>price_stddev</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[price_stddev]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>price_stddev</remote-alias>
+              <ordinal>2</ordinal>
+              <family>monthly_volatility.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='monthly_volatility.csv' id='monthly_volatility.csv_FC1575DC8F584EF4A8594D7BCF8CEA2D'>
+            <properties context=''>
+              <relation connection='textscan.0hnce550s01wlr1ea4emx0q0wxr4' name='monthly_volatility.csv' table='[monthly_volatility#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='date' name='month' ordinal='0' />
+                  <column datatype='real' name='avg_intraday_range' ordinal='1' />
+                  <column datatype='real' name='price_stddev' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='intraday_by_year' inline='true' name='federated.1wusoqy1tyv95l14b3jpt15ovvyh' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='intraday_by_year' name='textscan.0cwf3u30ho0ejq19jx41f0wcoc06'>
+            <connection class='textscan' directory='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/data' filename='intraday_by_year.csv' password='' server='' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0cwf3u30ho0ejq19jx41f0wcoc06' name='intraday_by_year.csv' table='[intraday_by_year#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='hour' ordinal='0' />
+            <column datatype='integer' name='year' ordinal='1' />
+            <column datatype='real' name='avg_price' ordinal='2' />
+            <column datatype='integer' name='negative_hours' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[intraday_by_year.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>hour</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[hour]</local-name>
+            <parent-name>[intraday_by_year.csv]</parent-name>
+            <remote-alias>hour</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[intraday_by_year.csv_A86294D7E580470C8C8A796DE8DCB032]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>year</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[year]</local-name>
+            <parent-name>[intraday_by_year.csv]</parent-name>
+            <remote-alias>year</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[intraday_by_year.csv_A86294D7E580470C8C8A796DE8DCB032]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_price</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_price]</local-name>
+            <parent-name>[intraday_by_year.csv]</parent-name>
+            <remote-alias>avg_price</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[intraday_by_year.csv_A86294D7E580470C8C8A796DE8DCB032]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>negative_hours</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[negative_hours]</local-name>
+            <parent-name>[intraday_by_year.csv]</parent-name>
+            <remote-alias>negative_hours</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[intraday_by_year.csv_A86294D7E580470C8C8A796DE8DCB032]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='intraday_by_year.csv' datatype='table' name='[__tableau_internal_object_id__].[intraday_by_year.csv_A86294D7E580470C8C8A796DE8DCB032]' role='measure' type='quantitative' />
+      <column caption='Avg Price' datatype='real' name='[avg_price]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption='Hour' datatype='integer' name='[hour]' role='dimension' type='ordinal' />
+      <column caption='Negative Hours' datatype='integer' name='[negative_hours]' role='measure' type='quantitative' />
+      <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/intraday_by_year.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>hour</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[hour]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>hour</remote-alias>
+              <ordinal>0</ordinal>
+              <family>intraday_by_year.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>year</remote-alias>
+              <ordinal>1</ordinal>
+              <family>intraday_by_year.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_price</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_price]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>avg_price</remote-alias>
+              <ordinal>2</ordinal>
+              <family>intraday_by_year.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>48</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>negative_hours</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[negative_hours]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>negative_hours</remote-alias>
+              <ordinal>3</ordinal>
+              <family>intraday_by_year.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>26</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='intraday_by_year.csv' id='intraday_by_year.csv_A86294D7E580470C8C8A796DE8DCB032'>
+            <properties context=''>
+              <relation connection='textscan.0cwf3u30ho0ejq19jx41f0wcoc06' name='intraday_by_year.csv' table='[intraday_by_year#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='hour' ordinal='0' />
+                  <column datatype='integer' name='year' ordinal='1' />
+                  <column datatype='real' name='avg_price' ordinal='2' />
+                  <column datatype='integer' name='negative_hours' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='day_of_week' inline='true' name='federated.064wx650y8u4t81gskmyq08du4jv' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='day_of_week' name='textscan.1xm70iu0rempw012w62e01rwfea6'>
+            <connection class='textscan' directory='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/data' filename='day_of_week.csv' password='' server='' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1xm70iu0rempw012w62e01rwfea6' name='day_of_week.csv' table='[day_of_week#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='dow' ordinal='0' />
+            <column datatype='string' name='day_name' ordinal='1' />
+            <column datatype='real' name='avg_price' ordinal='2' />
+            <column datatype='integer' name='negative_hours' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[day_of_week.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dow</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[dow]</local-name>
+            <parent-name>[day_of_week.csv]</parent-name>
+            <remote-alias>dow</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[day_of_week.csv_B6DAA0CD12C540AA902F5B44B52E3B2D]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>day_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[day_name]</local-name>
+            <parent-name>[day_of_week.csv]</parent-name>
+            <remote-alias>day_name</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[day_of_week.csv_B6DAA0CD12C540AA902F5B44B52E3B2D]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_price</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_price]</local-name>
+            <parent-name>[day_of_week.csv]</parent-name>
+            <remote-alias>avg_price</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[day_of_week.csv_B6DAA0CD12C540AA902F5B44B52E3B2D]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>negative_hours</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[negative_hours]</local-name>
+            <parent-name>[day_of_week.csv]</parent-name>
+            <remote-alias>negative_hours</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[day_of_week.csv_B6DAA0CD12C540AA902F5B44B52E3B2D]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='day_of_week.csv' datatype='table' name='[__tableau_internal_object_id__].[day_of_week.csv_B6DAA0CD12C540AA902F5B44B52E3B2D]' role='measure' type='quantitative' />
+      <column caption='Avg Price' datatype='real' name='[avg_price]' role='measure' type='quantitative' />
+      <column caption='Day Name' datatype='string' name='[day_name]' role='dimension' type='nominal' />
+      <column caption='Dow' datatype='integer' name='[dow]' role='measure' type='quantitative' />
+      <column caption='Negative Hours' datatype='integer' name='[negative_hours]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/lenovo/Desktop/Projects/de-energy-analytics/dashboard/day_of_week.hyper' default-settings='yes' schema='Extract' sslmode='' update-time='' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>dow</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[dow]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>dow</remote-alias>
+              <ordinal>0</ordinal>
+              <family>day_of_week.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>day_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[day_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>day_name</remote-alias>
+              <ordinal>1</ordinal>
+              <family>day_of_week.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_price</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_price]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>avg_price</remote-alias>
+              <ordinal>2</ordinal>
+              <family>day_of_week.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>negative_hours</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[negative_hours]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>negative_hours</remote-alias>
+              <ordinal>3</ordinal>
+              <family>day_of_week.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='day_of_week.csv' id='day_of_week.csv_B6DAA0CD12C540AA902F5B44B52E3B2D'>
+            <properties context=''>
+              <relation connection='textscan.1xm70iu0rempw012w62e01rwfea6' name='day_of_week.csv' table='[day_of_week#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='dow' ordinal='0' />
+                  <column datatype='string' name='day_name' ordinal='1' />
+                  <column datatype='real' name='avg_price' ordinal='2' />
+                  <column datatype='integer' name='negative_hours' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Day of Week'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>Weekday vs weekend prices — Sunday is structurally the cheapest day</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='day_of_week' name='federated.064wx650y8u4t81gskmyq08du4jv' />
+          </datasources>
+          <datasource-dependencies datasource='federated.064wx650y8u4t81gskmyq08du4jv'>
+            <column caption='Avg Price' datatype='real' name='[avg_price]' role='measure' type='quantitative' />
+            <column caption='Day Name' datatype='string' name='[day_name]' role='dimension' type='nominal' />
+            <column caption='Dow' datatype='integer' name='[dow]' role='measure' type='quantitative' />
+            <column caption='Negative Hours' datatype='integer' name='[negative_hours]' role='measure' type='quantitative' />
+            <column-instance column='[day_name]' derivation='None' name='[none:day_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[avg_price]' derivation='Sum' name='[sum:avg_price:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[dow]' derivation='Sum' name='[sum:dow:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[negative_hours]' derivation='Sum' name='[sum:negative_hours:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <computed-sort column='[federated.064wx650y8u4t81gskmyq08du4jv].[none:day_name:nk]' direction='ASC' using='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:dow:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' scope='rows' value='Average price (€/MWh)' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' palette='red_green_diverging_10_0' reverse='true' type='interpolated' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' />
+              <text column='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:negative_hours:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='value' probability='95' scope='per-pane' value-column='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' z-order='1' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]</rows>
+        <cols>[federated.064wx650y8u4t81gskmyq08du4jv].[none:day_name:nk]</cols>
+      </table>
+      <simple-id uuid='{B094204F-F07B-4A22-8AED-3264DE04A8EE}' />
+    </worksheet>
+    <worksheet name='Duck Curve'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>German day-ahead price by hour of day — solar dip and evening peak</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='intraday_by_year' name='federated.1wusoqy1tyv95l14b3jpt15ovvyh' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1wusoqy1tyv95l14b3jpt15ovvyh'>
+            <column-instance column='[avg_price]' derivation='Avg' name='[avg:avg_price:qk]' pivot='key' type='quantitative' />
+            <column caption='Avg Price' datatype='real' name='[avg_price]' role='measure' type='quantitative' />
+            <column aggregation='Sum' caption='Hour' datatype='integer' name='[hour]' role='dimension' type='ordinal' />
+            <column-instance column='[hour]' derivation='None' name='[none:hour:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[year]' derivation='None' name='[none:year:ok]' pivot='key' type='ordinal' />
+            <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[avg:avg_price:qk]' scope='rows' value='Average price (€/MWh)' />
+            <encoding attr='space' class='0' field='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[none:hour:qk]' field-type='quantitative' max='23' min='0' range-type='fixed' scope='cols' type='space' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[none:year:ok]' />
+            </encodings>
+            <reference-line axis-column='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[avg:avg_price:qk]' enable-instant-analytics='true' formula='constant' id='refline0' label-type='automatic' scope='per-pane' value='0.0' value-column='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[avg:avg_price:qk]' z-order='1' />
+          </pane>
+        </panes>
+        <rows>[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[avg:avg_price:qk]</rows>
+        <cols>[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[none:hour:qk]</cols>
+      </table>
+      <simple-id uuid='{70732205-9C2F-435C-90B8-9A87FBE5F8FE}' />
+    </worksheet>
+    <worksheet name='Monthly Trend'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>Monthly day-ahead price and negative-price hours, Germany 2024–2025</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='monthly_trend' name='federated.0m05clz0rewk8b16tjbj41ln5dyy' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0m05clz0rewk8b16tjbj41ln5dyy'>
+            <column-instance column='[avg_price]' derivation='Avg' name='[avg:avg_price:qk]' pivot='key' type='quantitative' />
+            <column caption='Avg Price' datatype='real' name='[avg_price]' role='measure' type='quantitative' />
+            <column caption='Month' datatype='date' name='[month]' role='dimension' type='ordinal' />
+            <column caption='Neg Hours In Month' datatype='integer' name='[neg_hours_in_month]' role='measure' type='quantitative' />
+            <column-instance column='[neg_hours_in_month]' derivation='Sum' name='[sum:neg_hours_in_month:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[month]' derivation='Month-Trunc' name='[tmn:month:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[avg:avg_price:qk]' scope='rows' value='Average price (€/MWh)' />
+            <format attr='title' class='0' field='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[tmn:month:qk]' scope='cols' value='Month' />
+            <encoding attr='space' class='0' field='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[sum:neg_hours_in_month:qk]' field-type='quantitative' fold='true' scope='rows' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[:Measure Names]' />
+            </encodings>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[avg:avg_price:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[:Measure Names]' />
+            </encodings>
+          </pane>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[sum:neg_hours_in_month:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing custom-mark-size-in-axis-units='1.0' mark-alignment='mark-alignment-left' mark-sizing-setting='marks-scaling-on' use-custom-mark-size='false' />
+            <encodings>
+              <color column='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[:Measure Names]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.0m05clz0rewk8b16tjbj41ln5dyy].[avg:avg_price:qk] + [federated.0m05clz0rewk8b16tjbj41ln5dyy].[sum:neg_hours_in_month:qk])</rows>
+        <cols>[federated.0m05clz0rewk8b16tjbj41ln5dyy].[tmn:month:qk]</cols>
+      </table>
+      <simple-id uuid='{60CA10AD-5348-4C92-BC4B-557C5342DE20}' />
+    </worksheet>
+    <worksheet name='Volatility'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>Price volatility is rising — both daily range and within-month stddev trended up through 2025</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='monthly_volatility' name='federated.18q2g7a1bebrew1db5nt11b4pqk1' />
+          </datasources>
+          <datasource-dependencies datasource='federated.18q2g7a1bebrew1db5nt11b4pqk1'>
+            <column-instance column='[avg_intraday_range]' derivation='Avg' name='[avg:avg_intraday_range:qk]' pivot='key' type='quantitative' />
+            <column caption='Avg Intraday Range' datatype='real' name='[avg_intraday_range]' role='measure' type='quantitative' />
+            <column caption='Month' datatype='date' name='[month]' role='dimension' type='ordinal' />
+            <column caption='Price Stddev' datatype='real' name='[price_stddev]' role='measure' type='quantitative' />
+            <column-instance column='[price_stddev]' derivation='Sum' name='[sum:price_stddev:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[month]' derivation='Month-Trunc' name='[tmn:month:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[sum:price_stddev:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' />
+            <format attr='title' class='0' field='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[tmn:month:qk]' scope='cols' value='Month' />
+            <format attr='title' class='0' field='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[avg:avg_intraday_range:qk]' scope='rows' value='€/MWh' />
+            <format attr='title' class='0' field='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[sum:price_stddev:qk]' scope='rows' value='€/MWh' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[:Measure Names]' />
+            </encodings>
+            <trendline degree='2' enable-confidence-bands='false' enable-instant-analytics='true' enabled='true' exclude-color='false' exclude-intercept='false' fit='polynomial' />
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[avg:avg_intraday_range:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[:Measure Names]' />
+            </encodings>
+            <trendline degree='2' enable-confidence-bands='false' enable-instant-analytics='true' enabled='true' exclude-color='false' exclude-intercept='false' fit='polynomial' />
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[sum:price_stddev:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[:Measure Names]' />
+            </encodings>
+            <trendline degree='2' enable-confidence-bands='false' enable-instant-analytics='true' enabled='true' exclude-color='false' exclude-intercept='false' fit='polynomial' />
+          </pane>
+        </panes>
+        <rows>([federated.18q2g7a1bebrew1db5nt11b4pqk1].[avg:avg_intraday_range:qk] + [federated.18q2g7a1bebrew1db5nt11b4pqk1].[sum:price_stddev:qk])</rows>
+        <cols>[federated.18q2g7a1bebrew1db5nt11b4pqk1].[tmn:month:qk]</cols>
+      </table>
+      <simple-id uuid='{1E0D2195-9144-42CC-86AF-1F7420114A4B}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Dashboard 1'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Germany&apos;s Day-Ahead Electricity Market, 2024–2025
+
+
+</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='1400' maxwidth='1800' minheight='1400' minwidth='1800' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98858' id='21' param='horz' type-v2='layout-flow' w='99112' x='444' y='571'>
+            <zone h='98858' id='5' param='vert' type-v2='layout-flow' w='99112' x='444' y='571'>
+              <zone fixed-size='64' h='5142' id='7' is-fixed='true' type-v2='title' w='99112' x='444' y='571'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='93716' id='6' type-v2='layout-basic' w='99112' x='444' y='5713'>
+                <zone h='46858' id='12' name='Volatility' w='36622' x='47444' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='14' name='Monthly Trend' w='24500' x='444' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='16' name='Day of Week' w='24500' x='444' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='23429' id='13' name='Volatility' pane-specification-id='1' param='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[:Measure Names]' type-v2='color' w='15490' x='84066' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='17' name='Day of Week' pane-specification-id='0' param='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' type-v2='color' w='12933' x='34511' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='18' type-v2='text' w='32523' x='67033' y='5713'>
+                  <formatted-text>
+                    <run>KEY FINDINGS
+
+- Negative-price hours rose +25% YoY (457 → 573 hours) and the deepest 
+  negative price worsened from -€135 to -€250/MWh.
+
+- The midday &quot;duck dip&quot; is deepening (hour 13: 72 → 99 negative hours)  
+  while evening peaks are rising — solar floods midday, fossils set night.
+
+- Sunday avg €59 vs Wednesday €96 — a 38% gap. Weekends produce 59% 
+  of all negative-price hours despite being 29% of the calendar.
+
+- Both daily-range volatility and within-month stddev trended upward 
+  through 2025 — the market is structurally harder to forecast.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='93716' id='15' name='Monthly Trend' pane-specification-id='2' param='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[:Measure Names]' type-v2='color' w='9567' x='24944' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='19' name='Duck Curve' w='27322' x='34511' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='22' name='Duck Curve' pane-specification-id='0' param='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[none:year:ok]' type-v2='color' w='5200' x='61833' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='23429' id='23' type-v2='text' w='15490' x='84066' y='76000'>
+                  <formatted-text>
+                    <run>Data: SMARD — Bundesnetzagentur (CC BY 4.0)  |  Built with Python + DuckDB + Tableau Public  
+Marwan Mohamed, June 2026</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run>Germany&apos;s Day-Ahead Electricity Market, 2024–2025
+
+
+</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='1650' minheight='1650' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='31' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98858' id='30' param='vert' type-v2='layout-flow' w='99112' x='444' y='571'>
+                <zone fixed-size='64' h='5142' id='7' type-v2='title' w='99112' x='444' y='571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='46858' id='14' is-fixed='true' name='Monthly Trend' w='24500' x='444' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='93716' id='15' name='Monthly Trend' pane-specification-id='2' param='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[:Measure Names]' type-v2='color' w='9567' x='24944' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='46858' id='19' is-fixed='true' name='Duck Curve' w='27322' x='34511' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='22' name='Duck Curve' pane-specification-id='0' param='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[none:year:ok]' type-v2='color' w='5200' x='61833' y='5713'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='18' type-v2='text' w='32523' x='67033' y='5713'>
+                  <formatted-text>
+                    <run>KEY FINDINGS
+
+- Negative-price hours rose +25% YoY (457 → 573 hours) and the deepest 
+  negative price worsened from -€135 to -€250/MWh.
+
+- The midday &quot;duck dip&quot; is deepening (hour 13: 72 → 99 negative hours)  
+  while evening peaks are rising — solar floods midday, fossils set night.
+
+- Sunday avg €59 vs Wednesday €96 — a 38% gap. Weekends produce 59% 
+  of all negative-price hours despite being 29% of the calendar.
+
+- Both daily-range volatility and within-month stddev trended upward 
+  through 2025 — the market is structurally harder to forecast.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='46858' id='16' is-fixed='true' name='Day of Week' w='24500' x='444' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='46858' id='17' name='Day of Week' pane-specification-id='0' param='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' type-v2='color' w='12933' x='34511' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='46858' id='12' is-fixed='true' name='Volatility' w='36622' x='47444' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='23429' id='13' name='Volatility' pane-specification-id='1' param='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[:Measure Names]' type-v2='color' w='15490' x='84066' y='52571'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='23429' id='23' type-v2='text' w='15490' x='84066' y='76000'>
+                  <formatted-text>
+                    <run>Data: SMARD — Bundesnetzagentur (CC BY 4.0)  |  Built with Python + DuckDB + Tableau Public  
+Marwan Mohamed, June 2026</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{939BF0E2-E4AE-4985-A459-6919D6F7A0CB}' />
+    </dashboard>
+  </dashboards>
+  <windows show-side-pane='false' source-height='137'>
+    <window class='worksheet' name='Duck Curve'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1wusoqy1tyv95l14b3jpt15ovvyh].[none:year:ok]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4AC61FAE-83F0-4370-9584-DAB360320968}' />
+    </window>
+    <window class='worksheet' name='Monthly Trend'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='2' param='[federated.0m05clz0rewk8b16tjbj41ln5dyy].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0E1592A0-68C3-4D32-9BA2-CF5039671B15}' />
+    </window>
+    <window class='worksheet' name='Day of Week'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.064wx650y8u4t81gskmyq08du4jv].[sum:avg_price:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{A1DBF2DB-DB0D-4F71-82FF-C0686A5EDE1C}' />
+    </window>
+    <window class='worksheet' name='Volatility'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.18q2g7a1bebrew1db5nt11b4pqk1].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4A6D738D-54D3-4D3E-9D7E-F08CD8999178}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Day of Week'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Duck Curve'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Monthly Trend'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Volatility'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='16' />
+      <simple-id uuid='{17A65176-27B4-4978-8764-34A7BC6063D8}' />
+    </window>
+  </windows>
+</workbook>
